@@ -1,0 +1,616 @@
+{
+  "source": {
+    "article_doi": "10.6084/m9.figshare.10084619.v2",
+    "article_version": 2,
+    "licence": {
+      "value": 1,
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "archive_file_id": 18183113,
+    "archive_etag": "\"bb951d83f03be48fe64f287b32cfb331-4\"",
+    "selection": "First record of five 120 V appliance types in the newer collection: CFL, vacuum, coffee maker, incandescent bulb and water kettle. Selection fixed before model predictions.",
+    "records": [
+      {
+        "record_id": "1756",
+        "archive_entry": {
+          "name": "submetered_new/1756.csv",
+          "header_offset": 353861827,
+          "compressed_size": 141932,
+          "size": 488324,
+          "crc32": 3452382249,
+          "method": 8
+        },
+        "sha256": "fc34c9ba0d905e40b6f254e98918ba8c2380c2dcc56d2652907ca28f32d1fa42",
+        "metadata": {
+          "appliance": {
+            "appliance_notes": "",
+            "brand": "Sylvania",
+            "current": "200 mA",
+            "load": "NL",
+            "manufacture_year": "",
+            "model_number": "",
+            "status": "off-on",
+            "type": "Compact Fluorescent Lamp",
+            "voltage": "120V",
+            "wattage": "13W"
+          },
+          "header": {
+            "collection_time": "August, 2017",
+            "notes": "",
+            "sampling_frequency": "30000Hz"
+          },
+          "instances": {
+            "length": "0.70s"
+          },
+          "location": "CMU lab"
+        }
+      },
+      {
+        "record_id": "1757",
+        "archive_entry": {
+          "name": "submetered_new/1757.csv",
+          "header_offset": 100995725,
+          "compressed_size": 192996,
+          "size": 490798,
+          "crc32": 2534891452,
+          "method": 8
+        },
+        "sha256": "7eb56e2dfd035f7ab729bfb274e0057701a65ff003bbcf21f1565a56d5b37fa6",
+        "metadata": {
+          "appliance": {
+            "appliance_notes": "",
+            "brand": "Dirt Devil",
+            "current": "10A",
+            "load": "I",
+            "manufacture_year": "",
+            "model_number": "",
+            "status": "off-on",
+            "type": "Vacuum",
+            "voltage": "120V",
+            "wattage": ""
+          },
+          "header": {
+            "collection_time": "August, 2017",
+            "notes": "",
+            "sampling_frequency": "30000Hz"
+          },
+          "instances": {
+            "length": "0.70s"
+          },
+          "location": "CMU lab"
+        }
+      },
+      {
+        "record_id": "1768",
+        "archive_entry": {
+          "name": "submetered_new/1768.csv",
+          "header_offset": 578665292,
+          "compressed_size": 183276,
+          "size": 491571,
+          "crc32": 2472614057,
+          "method": 8
+        },
+        "sha256": "87ad514a54fd4eb0961d5d5a95bd276ec2cbe5e62453f95cb825f68f72758408",
+        "metadata": {
+          "appliance": {
+            "appliance_notes": "",
+            "brand": "Black & Decker SmartBrewPlus",
+            "current": "",
+            "load": "R",
+            "manufacture_year": "",
+            "model_number": "",
+            "status": "off-on",
+            "type": "Coffee maker",
+            "voltage": "120V",
+            "wattage": "975W"
+          },
+          "header": {
+            "collection_time": "August, 2017",
+            "notes": "",
+            "sampling_frequency": "30000Hz"
+          },
+          "instances": {
+            "length": "0.70s"
+          },
+          "location": "CMU lab"
+        }
+      },
+      {
+        "record_id": "1795",
+        "archive_entry": {
+          "name": "submetered_new/1795.csv",
+          "header_offset": 452498749,
+          "compressed_size": 154460,
+          "size": 488764,
+          "crc32": 1376141346,
+          "method": 8
+        },
+        "sha256": "8f2a8052061b81626b49a9a80585136770cae69eb2881f27fc5313d8b2451309",
+        "metadata": {
+          "appliance": {
+            "appliance_notes": "",
+            "brand": "Philips",
+            "current": "",
+            "load": "R",
+            "manufacture_year": "",
+            "model_number": "",
+            "status": "off-on",
+            "type": "Incandescent Light Bulb",
+            "voltage": "120V",
+            "wattage": "100W"
+          },
+          "header": {
+            "collection_time": "August, 2017",
+            "notes": "",
+            "sampling_frequency": "30000Hz"
+          },
+          "instances": {
+            "length": "0.70s"
+          },
+          "location": "CMU lab"
+        }
+      },
+      {
+        "record_id": "1805",
+        "archive_entry": {
+          "name": "submetered_new/1805.csv",
+          "header_offset": 373096572,
+          "compressed_size": 186218,
+          "size": 488304,
+          "crc32": 139837069,
+          "method": 8
+        },
+        "sha256": "a99230fb4a29a74ed0356a8814d530c9fbdaaffba4e6f9502e6bee97f5a08f91",
+        "metadata": {
+          "appliance": {
+            "appliance_notes": "",
+            "brand": "HamiltonBeach",
+            "current": "",
+            "load": "R",
+            "manufacture_year": "",
+            "model_number": "",
+            "status": "off-on",
+            "type": "Water kettle",
+            "voltage": "120V",
+            "wattage": "1500W"
+          },
+          "header": {
+            "collection_time": "August, 2017",
+            "notes": "",
+            "sampling_frequency": "30000Hz"
+          },
+          "instances": {
+            "length": "0.70s"
+          },
+          "location": "CMU lab"
+        }
+      }
+    ]
+  },
+  "versions": {
+    "python": "3.13.2",
+    "numpy": "2.2.3",
+    "scipy": "1.15.2",
+    "scikit_learn": "1.6.1"
+  },
+  "model_sha256_before": "4bb39d8f11fa531d4d238b7c5736dfae2673fb36e6344f25c78f50b848652ade",
+  "ground_truth": "Not available for the five power-quality classes. Appliance labels are not power-quality labels. No accuracy, F1 or correctness claim is calculated.",
+  "scope": "Exploratory compatibility and frozen-model inference check, five recordings from one CMU lab. Three nonoverlapping windows per recording are correlated, not independent devices or a representative field benchmark.",
+  "preprocessing": {
+    "voltage_column": 1,
+    "current_column_unused": 0,
+    "original_rate_hz": 30000,
+    "target_rate_hz": 6000,
+    "method": "Resample the entire voltage recording with scipy.signal.resample_poly(up=1,down=5,window=(kaiser,5.0),padtype=line), then crop fixed interior windows. No injected faults, added noise, per-record peak normalization, or model retraining.",
+    "nominal_rms_volts": 120,
+    "nominal_peak_volts": 169.7056274847714,
+    "reference_basis": "All five selected appliance metadata entries specify 120V; use a fixed 120 V RMS nominal supply reference. This is a documented nominal reference assumption, not a measured calibration reference.",
+    "window_start_seconds": [
+      0.05,
+      0.25,
+      0.45
+    ],
+    "window_duration_seconds": 0.2,
+    "cleaned_confirmation_basis": "Finite two-column source data, checksum verification, uniform sampling reconstructed from dataset metadata and anti-alias resampling. This is not certification of sensor calibration or absence of real disturbances."
+  },
+  "windows": [
+    {
+      "source_record_id": "1756",
+      "appliance": "Compact Fluorescent Lamp",
+      "start_seconds": 0.05,
+      "samples": 1200,
+      "csv": "examples/plaid_1756_050ms.csv",
+      "prepared_sha256": "f01bbf82665ef90a748b5fb0ff0b1a6c0004b3fcce179da9ff8889ded12d6fb7",
+      "rms_volts": 122.307384536391,
+      "peak_volts": 175.20880789309518,
+      "features": {
+        "rms": 0.720703174957273,
+        "peak_amplitude": 1.0324278015401558,
+        "crest_factor": 1.432528449179322,
+        "cycle_rms_min_ratio": 0.9994146580717467,
+        "cycle_rms_max_ratio": 1.000305488417871,
+        "cycle_rms_std_ratio": 0.00024393066886582764,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 2.2170394943861143e-05,
+        "fifth_harmonic_power_ratio": 0.00016599963525268762,
+        "other_ac_power_ratio": 0.00012886377532038228
+      },
+      "predictions": {
+        "random_forest": "normal",
+        "svm": "normal"
+      }
+    },
+    {
+      "source_record_id": "1756",
+      "appliance": "Compact Fluorescent Lamp",
+      "start_seconds": 0.25,
+      "samples": 1200,
+      "csv": "examples/plaid_1756_250ms.csv",
+      "prepared_sha256": "eda7fd0d194a96688d2e9ffd7f368795657361682c316a3298118181a1b83203",
+      "rms_volts": 122.25805409515743,
+      "peak_volts": 175.01785133195048,
+      "features": {
+        "rms": 0.7204124925446465,
+        "peak_amplitude": 1.0313025792126767,
+        "crest_factor": 1.4315445524409243,
+        "cycle_rms_min_ratio": 0.9998569959437805,
+        "cycle_rms_max_ratio": 1.0001671217298562,
+        "cycle_rms_std_ratio": 7.318873190993761e-05,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 2.555434042454054e-05,
+        "fifth_harmonic_power_ratio": 0.00016991078537741372,
+        "other_ac_power_ratio": 0.00012679394035782244
+      },
+      "predictions": {
+        "random_forest": "normal",
+        "svm": "normal"
+      }
+    },
+    {
+      "source_record_id": "1756",
+      "appliance": "Compact Fluorescent Lamp",
+      "start_seconds": 0.45,
+      "samples": 1200,
+      "csv": "examples/plaid_1756_450ms.csv",
+      "prepared_sha256": "3bf1a06935b7822c858c52d9ec6bf2911f54acf4ceef2a02223e5d0c86092d32",
+      "rms_volts": 122.23395726282568,
+      "peak_volts": 175.08219618337597,
+      "features": {
+        "rms": 0.7202705005984223,
+        "peak_amplitude": 1.0316817348858218,
+        "crest_factor": 1.4323531701335397,
+        "cycle_rms_min_ratio": 0.999745280622485,
+        "cycle_rms_max_ratio": 1.000284796489321,
+        "cycle_rms_std_ratio": 0.00013208902554020805,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 2.6879452531679238e-05,
+        "fifth_harmonic_power_ratio": 0.00016764791083377777,
+        "other_ac_power_ratio": 0.0001273174439409117
+      },
+      "predictions": {
+        "random_forest": "normal",
+        "svm": "normal"
+      }
+    },
+    {
+      "source_record_id": "1757",
+      "appliance": "Vacuum",
+      "start_seconds": 0.05,
+      "samples": 1200,
+      "csv": "examples/plaid_1757_050ms.csv",
+      "prepared_sha256": "35b301432ee1e9e09f37d032613952312f13ef693947d5623071ca70a0ed1908",
+      "rms_volts": 118.13052680991964,
+      "peak_volts": 175.11062373981682,
+      "features": {
+        "rms": 0.6960908047702787,
+        "peak_amplitude": 1.0318492458685875,
+        "crest_factor": 1.4823486229057639,
+        "cycle_rms_min_ratio": 0.8652471669234615,
+        "cycle_rms_max_ratio": 1.0345449567109393,
+        "cycle_rms_std_ratio": 0.06048227279420724,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 5.081104162492315e-05,
+        "fifth_harmonic_power_ratio": 0.0001838524019486693,
+        "other_ac_power_ratio": 0.0004754701724546922
+      },
+      "predictions": {
+        "random_forest": "sag",
+        "svm": "sag"
+      }
+    },
+    {
+      "source_record_id": "1757",
+      "appliance": "Vacuum",
+      "start_seconds": 0.25,
+      "samples": 1200,
+      "csv": "examples/plaid_1757_250ms.csv",
+      "prepared_sha256": "2d88bfd552136ff07cb4170e322fb526382e606fe75fd3da56a55bf62906ce5c",
+      "rms_volts": 113.60989485114578,
+      "peak_volts": 165.00709814429695,
+      "features": {
+        "rms": 0.6694527254927984,
+        "peak_amplitude": 0.9723136503478879,
+        "crest_factor": 1.4524007645680237,
+        "cycle_rms_min_ratio": 0.9625935587443607,
+        "cycle_rms_max_ratio": 1.0198718153552746,
+        "cycle_rms_std_ratio": 0.015352032995749033,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 0.00019346747779224892,
+        "fifth_harmonic_power_ratio": 0.00020554290507348512,
+        "other_ac_power_ratio": 0.00014100470215254866
+      },
+      "predictions": {
+        "random_forest": "normal",
+        "svm": "normal"
+      }
+    },
+    {
+      "source_record_id": "1757",
+      "appliance": "Vacuum",
+      "start_seconds": 0.45,
+      "samples": 1200,
+      "csv": "examples/plaid_1757_450ms.csv",
+      "prepared_sha256": "5a86c342431e15a678a9822ae3885cd38ce5e3245951a1dbe6738419fc1307ad",
+      "rms_volts": 116.61352528010404,
+      "peak_volts": 166.32143226448127,
+      "features": {
+        "rms": 0.6871517875302537,
+        "peak_amplitude": 0.9800584384239478,
+        "crest_factor": 1.426261935439989,
+        "cycle_rms_min_ratio": 0.9946526376448105,
+        "cycle_rms_max_ratio": 1.003688422180085,
+        "cycle_rms_std_ratio": 0.0024581832421330294,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 8.40330014912259e-05,
+        "fifth_harmonic_power_ratio": 0.00016873005941642005,
+        "other_ac_power_ratio": 0.00013605173854111126
+      },
+      "predictions": {
+        "random_forest": "normal",
+        "svm": "normal"
+      }
+    },
+    {
+      "source_record_id": "1768",
+      "appliance": "Coffee maker",
+      "start_seconds": 0.05,
+      "samples": 1200,
+      "csv": "examples/plaid_1768_050ms.csv",
+      "prepared_sha256": "145f3ed6ef8bb9e705aef802fa40f7ec4e963a5325fef5540803e35449004501",
+      "rms_volts": 121.33627263537657,
+      "peak_volts": 175.07522555787722,
+      "features": {
+        "rms": 0.7149808432031208,
+        "peak_amplitude": 1.0316406600811612,
+        "crest_factor": 1.442892729068658,
+        "cycle_rms_min_ratio": 0.9770299800625274,
+        "cycle_rms_max_ratio": 1.007912419355497,
+        "cycle_rms_std_ratio": 0.012114255355827917,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 1.9358766301910862e-05,
+        "fifth_harmonic_power_ratio": 0.00017390992987004032,
+        "other_ac_power_ratio": 0.0001421580076993736
+      },
+      "predictions": {
+        "random_forest": "normal",
+        "svm": "normal"
+      }
+    },
+    {
+      "source_record_id": "1768",
+      "appliance": "Coffee maker",
+      "start_seconds": 0.25,
+      "samples": 1200,
+      "csv": "examples/plaid_1768_250ms.csv",
+      "prepared_sha256": "ef9556de5b1a1345a153a9ab31dc5631bd7476bc44845288cfe8ca1963ef3c1b",
+      "rms_volts": 118.48656882565056,
+      "peak_volts": 170.10478779110082,
+      "features": {
+        "rms": 0.6981888024678676,
+        "peak_amplitude": 1.0023520746615502,
+        "crest_factor": 1.435646162067575,
+        "cycle_rms_min_ratio": 0.9980941492352322,
+        "cycle_rms_max_ratio": 1.0007833522436498,
+        "cycle_rms_std_ratio": 0.0007387006391212484,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 2.195003200807973e-05,
+        "fifth_harmonic_power_ratio": 0.00016911649109583283,
+        "other_ac_power_ratio": 0.00013079233267680566
+      },
+      "predictions": {
+        "random_forest": "normal",
+        "svm": "normal"
+      }
+    },
+    {
+      "source_record_id": "1768",
+      "appliance": "Coffee maker",
+      "start_seconds": 0.45,
+      "samples": 1200,
+      "csv": "examples/plaid_1768_450ms.csv",
+      "prepared_sha256": "0d5089847abd0c9a248699c65c84a7ca08c78557233781ce83d8e30b966a7552",
+      "rms_volts": 118.30941232147485,
+      "peak_volts": 169.40235191151513,
+      "features": {
+        "rms": 0.6971448977559178,
+        "peak_amplitude": 0.9982129315465187,
+        "crest_factor": 1.431858620438487,
+        "cycle_rms_min_ratio": 0.9995751072742811,
+        "cycle_rms_max_ratio": 1.000513111380128,
+        "cycle_rms_std_ratio": 0.0002499561737563738,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 2.1695230100382285e-05,
+        "fifth_harmonic_power_ratio": 0.00017243131812314473,
+        "other_ac_power_ratio": 0.0001355903250316438
+      },
+      "predictions": {
+        "random_forest": "normal",
+        "svm": "normal"
+      }
+    },
+    {
+      "source_record_id": "1795",
+      "appliance": "Incandescent Light Bulb",
+      "start_seconds": 0.05,
+      "samples": 1200,
+      "csv": "examples/plaid_1795_050ms.csv",
+      "prepared_sha256": "f1d9164630706c8079466d3a7a2f97b6bc4a8dfcbaccf2b7dd969285f8d511af",
+      "rms_volts": 121.95855470081923,
+      "peak_volts": 175.1287826847208,
+      "features": {
+        "rms": 0.7186476754388315,
+        "peak_amplitude": 1.0319562484775942,
+        "crest_factor": 1.4359696465273413,
+        "cycle_rms_min_ratio": 0.9902683249748306,
+        "cycle_rms_max_ratio": 1.0020044975062323,
+        "cycle_rms_std_ratio": 0.0031354241090187883,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 1.9226098156080955e-05,
+        "fifth_harmonic_power_ratio": 0.00016198959770727454,
+        "other_ac_power_ratio": 0.0001284501935312654
+      },
+      "predictions": {
+        "random_forest": "normal",
+        "svm": "normal"
+      }
+    },
+    {
+      "source_record_id": "1795",
+      "appliance": "Incandescent Light Bulb",
+      "start_seconds": 0.25,
+      "samples": 1200,
+      "csv": "examples/plaid_1795_250ms.csv",
+      "prepared_sha256": "57f7eed8976322f43bae2b99dab711d93867d781bce29b084ff25e90b1391d8e",
+      "rms_volts": 121.74403704602463,
+      "peak_volts": 174.4267249439229,
+      "features": {
+        "rms": 0.7173836180355856,
+        "peak_amplitude": 1.0278193335667383,
+        "crest_factor": 1.4327332095779104,
+        "cycle_rms_min_ratio": 0.9994123856868783,
+        "cycle_rms_max_ratio": 1.0004132933889396,
+        "cycle_rms_std_ratio": 0.00024127932870348376,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 2.0330317776843214e-05,
+        "fifth_harmonic_power_ratio": 0.0001600217213504912,
+        "other_ac_power_ratio": 0.0001255382993154105
+      },
+      "predictions": {
+        "random_forest": "normal",
+        "svm": "normal"
+      }
+    },
+    {
+      "source_record_id": "1795",
+      "appliance": "Incandescent Light Bulb",
+      "start_seconds": 0.45,
+      "samples": 1200,
+      "csv": "examples/plaid_1795_450ms.csv",
+      "prepared_sha256": "21dbba3aea3957f595d9fa5f9b61a7c5d1b4772f96447fa7612c7b2b4789e6bd",
+      "rms_volts": 121.7735454791996,
+      "peak_volts": 174.42371098621646,
+      "features": {
+        "rms": 0.7175574981455873,
+        "peak_amplitude": 1.0278015736506347,
+        "crest_factor": 1.432361276004813,
+        "cycle_rms_min_ratio": 0.9997971487026756,
+        "cycle_rms_max_ratio": 1.0002590868514174,
+        "cycle_rms_std_ratio": 8.329153856257816e-05,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 1.9747288122054307e-05,
+        "fifth_harmonic_power_ratio": 0.00016325098182015327,
+        "other_ac_power_ratio": 0.0001243540437974117
+      },
+      "predictions": {
+        "random_forest": "normal",
+        "svm": "normal"
+      }
+    },
+    {
+      "source_record_id": "1805",
+      "appliance": "Water kettle",
+      "start_seconds": 0.05,
+      "samples": 1200,
+      "csv": "examples/plaid_1805_050ms.csv",
+      "prepared_sha256": "5137b188b47a1bffb02e5b22eab3dddeaf7870d92808956c133bd4c14139050a",
+      "rms_volts": 121.36078452668447,
+      "peak_volts": 175.62163903233503,
+      "features": {
+        "rms": 0.7151252809078169,
+        "peak_amplitude": 1.034860432357168,
+        "crest_factor": 1.4471036893612022,
+        "cycle_rms_min_ratio": 0.9675912342393502,
+        "cycle_rms_max_ratio": 1.0107519919907808,
+        "cycle_rms_std_ratio": 0.017131231843392505,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 1.8292332748117397e-05,
+        "fifth_harmonic_power_ratio": 0.00016059810792732365,
+        "other_ac_power_ratio": 0.00014553504026985708
+      },
+      "predictions": {
+        "random_forest": "normal",
+        "svm": "normal"
+      }
+    },
+    {
+      "source_record_id": "1805",
+      "appliance": "Water kettle",
+      "start_seconds": 0.25,
+      "samples": 1200,
+      "csv": "examples/plaid_1805_250ms.csv",
+      "prepared_sha256": "b113f4888f75e858647e617c9834a13852b79538087335608ca03a00e579cd38",
+      "rms_volts": 117.41989460425337,
+      "peak_volts": 168.75605566495298,
+      "features": {
+        "rms": 0.6919033643406437,
+        "peak_amplitude": 0.9944045943915228,
+        "crest_factor": 1.4372015596992374,
+        "cycle_rms_min_ratio": 0.9993865818279029,
+        "cycle_rms_max_ratio": 1.000448346556405,
+        "cycle_rms_std_ratio": 0.0002501623524871027,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 1.7941494778456643e-05,
+        "fifth_harmonic_power_ratio": 0.00016788687375499648,
+        "other_ac_power_ratio": 0.00012816593624101014
+      },
+      "predictions": {
+        "random_forest": "normal",
+        "svm": "normal"
+      }
+    },
+    {
+      "source_record_id": "1805",
+      "appliance": "Water kettle",
+      "start_seconds": 0.45,
+      "samples": 1200,
+      "csv": "examples/plaid_1805_450ms.csv",
+      "prepared_sha256": "ef8a208e544ad4787a02df221ef4425d61f534b5a912ef9717655ba947ac0a20",
+      "rms_volts": 117.36643549299559,
+      "peak_volts": 168.50204261766132,
+      "features": {
+        "rms": 0.691588353506589,
+        "peak_amplitude": 0.9929078081561078,
+        "crest_factor": 1.4356919157497756,
+        "cycle_rms_min_ratio": 0.9995469583666167,
+        "cycle_rms_max_ratio": 1.0002031219420346,
+        "cycle_rms_std_ratio": 0.00012886701921447914,
+        "dominant_frequency_hz": 60.0,
+        "third_harmonic_power_ratio": 1.6525342429355208e-05,
+        "fifth_harmonic_power_ratio": 0.00016218466011196152,
+        "other_ac_power_ratio": 0.0001278632584749432
+      },
+      "predictions": {
+        "random_forest": "normal",
+        "svm": "normal"
+      }
+    }
+  ],
+  "saved_analyses": 30,
+  "unconverted_timing_response": {
+    "error": "Use increasing, evenly spaced timestamps sampled at 6,000 Hz."
+  },
+  "history_survives_restart": true,
+  "model_sha256_after": "4bb39d8f11fa531d4d238b7c5736dfae2673fb36e6344f25c78f50b848652ade",
+  "status": "30 classification requests accepted; private history and restart verified. Prediction correctness not determined."
+}

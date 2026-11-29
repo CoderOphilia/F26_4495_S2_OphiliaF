@@ -20,7 +20,7 @@ python Implementation/BackEnd/app.py
 Open http://127.0.0.1:5000 and keep the server terminal running.
 
 1. Confirm that your CSV contains cleaned data using the checkbox.
-2. Upload `Implementation/normal_signal.csv` or a compatible cleaned recording.
+2. Open **Try an example recording**, choose an example, then **Load example**. You can also upload a compatible cleaned CSV.
 3. Explore the waveform, noise slider, model selection, RMS measurements, and CSV download.
 4. Select Analyze Signal to request a normal-or-disturbance result.
 
@@ -179,3 +179,21 @@ The reference audit detects supplied CSVs in repository-root `RawData` or
 `Implementation/RawData` for a standalone workspace.
 Original serving models and baseline results are preserved. Local report drafts,
 temporary environments and personal history databases are excluded from Git.
+
+## Completion checks and measured examples
+
+The local prototype includes five generated and two measured example recordings.
+Dataset generation is unnecessary for trying the app. Select **Load example**,
+then **Analyze Signal** to classify and save a summary.
+
+The final checks passed 31 Python tests, 22 JavaScript tests, and a 24-analysis
+HTTP workflow with SQLite persistence after a server restart. See
+[verification evidence](Implementation/Research/Verification/README.md) and the
+[completion checklist](Implementation/Research/FinalChecklist.md).
+
+The measured examples are attributed PLAID extracts, resampled and scaled to
+the app's input contract. Their power-quality labels are unknown. The
+[measured-data check](Implementation/Research/MeasuredData/README.md) establishes
+compatibility, not fault accuracy. Independently labelled field validation
+remains future research. Use the [demo guide](Implementation/Research/DemoGuide.md)
+to prepare a presentation.

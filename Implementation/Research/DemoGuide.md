@@ -6,9 +6,9 @@ yourself before recording. Explain only what you understand and observed.
 ## Prepare
 
 Open VS Code in `Implementation`, install the requirements and run
-`python BackEnd/app.py`. Open http://127.0.0.1:5000. Generate the dataset with
-`python BackEnd/generate_dataset.py` only if `Data/Synthetic` is absent.
-Keep its `examples` folder ready in the file chooser. Use a clean browser tab
+`python BackEnd/app.py`. Open http://127.0.0.1:5000. The app includes seven
+example recordings, so dataset generation is unnecessary for the demo.
+Use a clean browser tab
 and leave the Flask terminal running. Saved history from earlier sessions is
 expected; demonstration analyses are also saved.
 
@@ -20,8 +20,9 @@ sag, swell, interruption or harmonic distortion. I compare Random Forest
 and SVM, especially when measurement noise is added. It does not connect
 to an electrical device or diagnose why the device failed."
 
-**0:45-1:40 - Normal example.** Check the cleaned-data confirmation and choose
-`Data/Synthetic/examples/normal_signal.csv`. Point to the waveform, 1,200
+**0:45-1:40 - Normal example.** Check the cleaned-data confirmation, open
+**Try an example recording**, choose **Normal signal**, and click **Load example**.
+Point to the waveform, 1,200
 measurements, 6,000 Hz sample rate and RMS. Say: "The two CSV columns are
 time in seconds and relative voltage. Voltage is referenced to a nominal
 peak of one. The checkbox records my confirmation; it does not clean data."
@@ -29,13 +30,20 @@ Keep added noise Off and Random Forest selected. Click **Analyze Signal**.
 Wait for **Normal signal**. Explain that a request sends the displayed values
 to Flask, which computes ten features and applies the saved model.
 
-**1:40-2:50 - Disturbances.** Upload `sag_signal.csv` and point to the smaller
+**1:40-2:50 - Disturbances.** Load the **Voltage sag** example and point to the smaller
 wave during the event. Click **Analyze Signal** and wait for **Voltage sag**.
-Change to Support Vector Machine and click Analyze again. Upload swell,
+Change to Support Vector Machine and click Analyze again. Load swell,
 interruption and harmonic-distortion examples in turn if time allows; click
 Analyze after each upload. Describe a larger wave, near-zero interval, and
 changed shape. These demonstration CSVs are training examples, not the
 held-out test recordings used to estimate accuracy.
+
+For a measured example, choose **Lamp voltage** or **Vacuum voltage** and load
+it. Point out the measured-data notice. These are public PLAID recordings,
+resampled and scaled to the app's documented input format. Both models predict
+normal for this lamp window and sag for this vacuum window. Their actual
+power-quality labels are unknown, so these results do not establish accuracy.
+See `MeasuredData/README.md` for sources, preprocessing and limitations.
 
 **2:50-3:40 - Noise.** Return to normal or sag, move Added noise to 40 dB,
 then click Analyze. Explain: "Lower SNR adds more noise. The website classifies

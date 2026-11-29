@@ -409,3 +409,77 @@ test("invalid responses and service errors show a useful message and restore con
         assert.equal(app.timers.size, 0);
     }
 });
+
+test("example loading requires confirmation and never fetches an arbitrary path", async () => {
+    let requests = 0;
+    const app = loadApp(async () => { requests++; throw new Error("Unexpected request"); });
+    app.element("exampleSelect").value = "normal";
+    assert.equal(app.element("loadExample").disabled, true);
+    await app.element("loadExample").handlers.click();
+    assert.equal(requests, 0);
+    app.element("cleanedData").checked = true;
+    app.element("cleanedData").handlers.change();
+    app.element("exampleSelect").value = "../../private.csv";
+    await app.element("loadExample").handlers.click();
+    assert.equal(requests, 0);
+    assert.match(app.element("status").textContent, /available example/);
+});
+
+test("a measured example shares CSV validation and clears provenance on a user upload", async () => {
+    const requests = [];
+    const app = loadApp(async (url, options) => {
+        requests.push({ url, options });
+        return { ok: true, text: async () => recordingCSV(1200, 6000) };
+    });
+    app.element("cleanedData").checked = true;
+    app.element("cleanedData").handlers.change();
+    app.element("exampleSelect").value = "measured_lamp";
+    await app.element("loadExample").handlers.click();
+    assert.equal(requests[0].url, "examples/plaid_1756_050ms.csv");
+    assert.equal(app.element("sampleCount").textContent, "1,200");
+    assert.equal(app.element("sampleRate").textContent, "6000.0 Hz");
+    assert.equal(app.element("analyzeButton").disabled, false);
+    assert.equal(app.element("recordingOrigin").hidden, false);
+    assert.match(app.element("recordingOrigin").textContent, /not independently confirmed/);
+    assert.equal(app.timers.size, 0);
+    await uploadRecording(app, recordingCSV(1200, 6000));
+    assert.equal(app.element("recordingOrigin").hidden, true);
+    assert.equal(app.element("recordingOrigin").textContent, "");
+});
+
+test("failed or malformed example loading clears stale results and allows retry", async () => {
+    let mode = "missing";
+    const app = loadApp(async () => ({
+        ok: mode !== "missing",
+        text: async () => mode === "malformed" ? "<html>not a recording</html>" : recordingCSV(1200, 6000)
+    }));
+    await uploadRecording(app, recordingCSV(1200, 6000));
+    app.element("exampleSelect").value = "normal";
+    for (mode of ["missing", "malformed"]) {
+        await app.element("loadExample").handlers.click();
+        assert.equal(app.element("sampleCount").textContent, "No data");
+        assert.equal(app.element("analyzeButton").disabled, true);
+        assert.equal(app.element("loadExample").disabled, false);
+        assert.equal(app.timers.size, 0);
+    }
+    mode = "valid";
+    await app.element("loadExample").handlers.click();
+    assert.equal(app.element("analyzeButton").disabled, false);
+    assert.match(app.element("recordingOrigin").textContent, /training example/);
+});
+
+test("every packaged example has a valid checksum and the supported recording format", () => {
+    const crypto = require("node:crypto");
+    const examples = path.join(__dirname, "..", "examples");
+    const provenance = JSON.parse(fs.readFileSync(path.join(examples, "provenance.json"), "utf8"));
+    const app = loadApp(async () => { throw new Error("No request expected"); });
+    assert.equal(provenance.records.length, 7);
+    for (const record of provenance.records) {
+        const bytes = fs.readFileSync(path.join(examples, record.file));
+        assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), record.sha256);
+        const recording = app.context.parseCSV(bytes.toString("utf8"));
+        assert.equal(recording.times.length, 1200);
+        assert.ok(Math.abs(recording.sampleRate - 6000) < 1e-6);
+        if (record.kind === "measured") assert.equal(record.label, null);
+    }
+});

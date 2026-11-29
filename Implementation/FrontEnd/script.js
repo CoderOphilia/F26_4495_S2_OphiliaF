@@ -2,6 +2,10 @@
 
 const fileInput = document.getElementById("csvFile");
 const fileName = document.getElementById("fileName");
+const exampleSelect = document.getElementById("exampleSelect");
+const loadExample = document.getElementById("loadExample");
+const recordingOrigin = document.getElementById("recordingOrigin");
+const exampleGuide = document.getElementById("exampleGuide");
 
 const noiseSlider = document.getElementById("noiseSlider");
 const noiseLabel = document.getElementById("noiseLabel");
@@ -53,6 +57,16 @@ let historyNextBeforeId = null;
 // Slider positions: 0 = off, 1 = 40 dB, 2 = 30 dB, 3 = 20 dB.
 const noiseConditions = [null, 40, 30, 20];
 
+const exampleRecordings = {
+    normal: { file: "synthetic_normal.csv", kind: "synthetic" },
+    sag: { file: "synthetic_sag.csv", kind: "synthetic" },
+    swell: { file: "synthetic_swell.csv", kind: "synthetic" },
+    interruption: { file: "synthetic_interruption.csv", kind: "synthetic" },
+    harmonic_distortion: { file: "synthetic_harmonic_distortion.csv", kind: "synthetic" },
+    measured_lamp: { file: "plaid_1756_050ms.csv", kind: "measured" },
+    measured_vacuum: { file: "plaid_1757_050ms.csv", kind: "measured" }
+};
+
 
 // ---------- GENERAL INTERFACE FUNCTIONS ----------
 
@@ -99,6 +113,8 @@ function updateControls() {
     cleanedData.disabled = busy;
     fileInput.disabled = busy || !cleanedData.checked;
     modelSelect.disabled = busy || !cleanedData.checked;
+    exampleSelect.disabled = busy || !cleanedData.checked;
+    loadExample.disabled = busy || !cleanedData.checked;
 
     noiseSlider.disabled = busy || !hasSignal;
     analyzeButton.disabled = busy || !hasSignal || Boolean(classificationIssue());
@@ -114,6 +130,8 @@ function clearRecording() {
     estimatedSampleRate = 0;
 
     fileName.textContent = "No file selected.";
+    recordingOrigin.textContent = "";
+    recordingOrigin.hidden = true;
     sampleCount.textContent = "No data";
     sampleRate.textContent = "No data";
     rmsValue.textContent = "No data";
@@ -242,6 +260,21 @@ function parseCSV(text) {
 
 // ---------- HANDLE A FILE SELECTION ----------
 
+function loadRecordingText(text, name, origin = "") {
+    const recording = parseCSV(text);
+    times = recording.times;
+    originalSignal = recording.signal;
+    estimatedSampleRate = recording.sampleRate;
+    uploadedFileName = name;
+    fileName.textContent = uploadedFileName;
+    recordingOrigin.textContent = origin;
+    recordingOrigin.hidden = !origin;
+    sampleCount.textContent = times.length.toLocaleString();
+    sampleRate.textContent = estimatedSampleRate.toFixed(1) + " Hz";
+    updatePreview();
+    setStatus(`Loaded ${uploadedFileName}: ${times.length.toLocaleString()} measurements.`);
+}
+
 fileInput.addEventListener("change", async () => {
     if (!cleanedData.checked) {
         fileInput.value = "";
@@ -265,27 +298,7 @@ fileInput.addEventListener("change", async () => {
         }
 
         const text = await file.text();
-        const recording = parseCSV(text);
-
-        times = recording.times;
-        originalSignal = recording.signal;
-        estimatedSampleRate = recording.sampleRate;
-        uploadedFileName = file.name;
-
-        fileName.textContent = uploadedFileName;
-
-        sampleCount.textContent =
-            times.length.toLocaleString();
-
-        sampleRate.textContent =
-            estimatedSampleRate.toFixed(1) + " Hz";
-
-        updatePreview();
-
-        setStatus(
-            `Loaded ${uploadedFileName}: ` +
-            `${times.length.toLocaleString()} measurements.`
-        );
+        loadRecordingText(text, file.name);
     } catch (error) {
         clearRecording();
         fileInput.value = "";
@@ -294,6 +307,46 @@ fileInput.addEventListener("change", async () => {
     } finally {
         busy = false;
         updateControls();
+    }
+});
+
+loadExample.addEventListener("click", async () => {
+    if (!cleanedData.checked || busy) return;
+    if (window.location.protocol === "file:") {
+        setStatus("To load examples, start BackEnd/app.py and open http://127.0.0.1:5000.", true);
+        return;
+    }
+    if (!Object.hasOwn(exampleRecordings, exampleSelect.value)) {
+        setStatus("Choose one of the available example recordings.", true);
+        return;
+    }
+    const example = exampleRecordings[exampleSelect.value];
+    busy = true;
+    clearRecording();
+    fileInput.value = "";
+    setStatus("Loading the example recording...");
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+        const response = await fetch(`examples/${example.file}`, { signal: controller.signal });
+        if (!response.ok) throw new Error("The example could not be loaded. Please try again.");
+        const text = await response.text();
+        if (text.length > 5 * 1024 * 1024) throw new Error("The example file is too large.");
+        const origin = example.kind === "measured"
+            ? "Measured PLAID voltage, converted for this app. The power-quality label is not independently confirmed."
+            : "Computer-generated training example with a known label. Use the separate test reports to assess accuracy.";
+        loadRecordingText(text, example.file, origin);
+        exampleGuide.open = false;
+    } catch (error) {
+        clearRecording();
+        setStatus(error.name === "AbortError"
+            ? "Loading the example timed out. Check the connection and try again."
+            : error.message, true);
+    } finally {
+        clearTimeout(timeout);
+        busy = false;
+        updateControls();
+        if (times.length > 0 && !analyzeButton.disabled) analyzeButton.focus();
     }
 });
 

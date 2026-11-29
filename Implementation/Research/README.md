@@ -160,3 +160,8 @@ node FrontEnd/tests/live_workflow.cjs http://127.0.0.1:5000
 Fresh-install and browser verification details are in
 [Verification/README.md](Verification/README.md). Use the
 [demo and defense guide](DemoGuide.md) for the presentation.
+
+The app now bundles five generated and two measured examples for immediate
+demonstration. See [measured-data checks](MeasuredData/README.md) for the
+exploratory PLAID results and their limits. These are additional compatibility
+checks, separate from the labelled synthetic accuracy experiments above.

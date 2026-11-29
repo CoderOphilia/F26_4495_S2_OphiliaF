@@ -78,6 +78,27 @@
                         <label for="csvFile" class="upload-zone"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9 3h9l7 7v19H7V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6"/><path d="M18 3v8h7M11 18h10M11 22h7" stroke="currentColor" stroke-width="1.6"/></svg><span>Choose a CSV recording<small>Browse your files · Up to 5 MB</small></span></label>
                     </div>
                     <p id="fileName" class="file-name">No file selected.</p>
+                    <p id="recordingOrigin" class="recording-origin" hidden></p>
+                    <details class="example-guide" id="exampleGuide">
+                        <summary>Try an example recording</summary>
+                        <label for="exampleSelect">Example recording</label>
+                        <select id="exampleSelect" disabled>
+                            <optgroup label="Computer generated">
+                                <option value="normal">Normal signal</option>
+                                <option value="sag">Voltage sag</option>
+                                <option value="swell">Voltage swell</option>
+                                <option value="interruption">Voltage interruption</option>
+                                <option value="harmonic_distortion">Harmonic distortion</option>
+                            </optgroup>
+                            <optgroup label="Measured PLAID recordings">
+                                <option value="measured_lamp">Lamp voltage</option>
+                                <option value="measured_vacuum">Vacuum voltage</option>
+                            </optgroup>
+                        </select>
+                        <button type="button" id="loadExample" class="button button-example" disabled>Load example</button>
+                        <p>Measured examples have no confirmed power-quality label. Their predictions are exploratory.</p>
+                        <p class="example-credit">Measured data: Medico et al., <a href="https://doi.org/10.6084/m9.figshare.10084619.v2" target="_blank" rel="noopener noreferrer">PLAID 2018</a>, CC BY 4.0. Copies resampled to 6 kHz and scaled to a fixed 120 V nominal reference.</p>
+                    </details>
                     <details class="format-guide" id="fileHelp"><summary>CSV format guide</summary><code>time_seconds,voltage_relative</code><p>Two numeric columns with evenly spaced timestamps in seconds. Classification uses 1,200 measurements at 6,000 Hz, covering 0.2 seconds. Scale voltage relative to a nominal peak of 1.0. Other recordings with up to 50,000 measurements can be previewed. Maximum file size is 5 MB.</p></details>
                 </section>
 

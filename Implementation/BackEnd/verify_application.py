@@ -94,23 +94,47 @@ def verify(output=None):
                     assert prediction == label, (name, label, prediction)
                     report["classifications"].append({"class": label, "model": name, "prediction": prediction})
             report["checks"].append("Five CSV classes classified correctly by both committed models")
+            # Fetch the exact assets offered by the browser, rather than regenerating them.
+            examples = ROOT / "FrontEnd" / "examples"
+            provenance = json.loads((examples / "provenance.json").read_text(encoding="utf-8"))
+            report["bundled_examples"] = []
+            for example in provenance["records"]:
+                with urlopen(base + "/examples/" + example["file"], timeout=20) as response:
+                    content = response.read()
+                assert hashlib.sha256(content).hexdigest() == example["sha256"]
+                rows = list(csv.DictReader(io.StringIO(content.decode("utf-8"))))
+                payload = {
+                    "time_seconds": [float(row["time_seconds"]) for row in rows],
+                    "voltage_relative": [float(row["voltage_relative"]) for row in rows],
+                    "sample_rate_hz": 6000, "cleaned_data_confirmed": True,
+                    "added_noise_snr_db": None,
+                }
+                for name in ("random_forest", "svm"):
+                    payload["model"] = name
+                    prediction = request_json(base, "/api/classify", payload)["prediction"]
+                    assert prediction in SIGNAL_TYPES
+                    if example["label"] is not None:
+                        assert prediction == example["label"], (example["file"], name, prediction)
+                    report["bundled_examples"].append({"file": example["file"], "model": name,
+                        "prediction": prediction, "known_label": example["label"]})
+            report["checks"].append("Seven bundled CSVs served with matching hashes and classified by both models; measured labels remain unconfirmed")
             request_json(base, "/api/classify", {**payload, "cleaned_data_confirmed": False}, 422)
             request_json(base, "/api/classify", {**payload, "time_seconds": payload["time_seconds"][:100]}, 422)
             request_json(base, "/api/history?limit=0", expected=400)
             page = request_json(base, "/api/history?limit=5")
             assert len(page["history"]) == 5 and page["has_more"]
-            older = request_json(base, f"/api/history?limit=5&before_id={page['next_before_id']}")
-            assert len(older["history"]) == 5 and not older["has_more"]
+            older = request_json(base, f"/api/history?limit=100&before_id={page['next_before_id']}")
+            assert len(older["history"]) == 19 and not older["has_more"]
             ids = [record["id"] for record in page["history"] + older["history"]]
-            assert len(set(ids)) == 10
+            assert len(set(ids)) == 24
             report["checks"].append("Invalid requests rejected without saved records; cursor pages complete without duplicates")
         finally:
             stop_server(process)
         process, base = start_server(database)
         try:
-            restored = request_json(base, "/api/history")
+            restored = request_json(base, "/api/history?limit=100")
             assert [record["id"] for record in restored["history"]] == ids
-            report["checks"].append("All ten saved analyses survive a separate server process restart")
+            report["checks"].append("All 24 saved analyses survive a separate server process restart")
         finally:
             stop_server(process)
     assert hashlib.sha256(model_path.read_bytes()).hexdigest() == model_hash

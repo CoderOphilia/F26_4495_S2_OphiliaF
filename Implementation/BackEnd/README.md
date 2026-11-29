@@ -12,12 +12,19 @@ commands start the complete application with classification and saved history.
 Opening `FrontEnd/index.html` directly only provides the local waveform preview.
 
 Open http://127.0.0.1:5000. The committed model bundle makes classification
-available immediately. Confirm cleaned data, upload `normal_signal.csv`,
-select Random Forest or SVM, and select Analyze Signal. The result is
+available immediately. Confirm cleaned data, open **Try an example recording**,
+choose an example and select **Load example**. You can also upload a compatible
+CSV. Select Random Forest or SVM and Analyze Signal. The result is
 Normal signal or Problem detected followed by the predicted disturbance.
 
-To try all five classes, generate the dataset once and upload CSVs from
-`Data/Synthetic/examples/`.
+Five generated examples and two measured PLAID examples are bundled in
+`FrontEnd/examples/`, with source credit and conversion settings. Measured
+recordings have no independently confirmed power-quality labels; their
+predictions are exploratory. Loading an example only previews it. Select
+Analyze Signal to classify and save the summary.
+
+Dataset generation is optional for trying the app. To reproduce training,
+generate the dataset and use CSVs from `Data/Synthetic/examples/`:
 
 ```bash
 python BackEnd/generate_dataset.py

@@ -44,3 +44,29 @@ python BackEnd/verify_application.py
 The HTTP verifier creates a private temporary database, launches two local
 server processes in sequence and removes its database afterwards. It needs
 permission to open local loopback sockets. Its checks do not retrain models.
+
+## Completion pass - 29 November 2026
+
+The existing Python suite passed all 31 tests. The expanded JavaScript suite
+passed all 22 tests, including guarded example loading, shared CSV validation,
+error recovery, provenance clearing and checksums for the seven bundled assets.
+
+The updated HTTP verifier served all seven bundled CSVs, checked their hashes,
+and classified each with both models, in addition to the ten analytical class
+checks. All 24 saved summaries survived a separate server restart. Invalid
+requests added no records. The model bundle was unchanged. See
+[final HTTP evidence](final_http_workflow.json).
+
+The in-app browser successfully loaded a generated normal example and a measured
+vacuum example, drew the waveform, classified them, switched models, adjusted
+the noise control and displayed the saved results in history. Signal and shown
+history download controls reported successful initiation; exported content is
+covered by regression checks. Downloaded browser file bytes were not inspected.
+The page fit a 390-pixel viewport without horizontal overflow; this is responsive
+emulation, not testing on a physical phone. See [observed result](final_browser.jpg).
+
+The native file chooser limitation from the earlier pass remains; the new
+built-in examples exercise the same CSV parsing and loading function through
+actual browser controls. This pass used a separate test history database and
+preserved the user's saved analyses. Measured examples have unknown ground-truth
+fault labels; these checks do not establish real-world classification accuracy.

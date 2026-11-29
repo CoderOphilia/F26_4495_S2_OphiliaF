@@ -1,0 +1,3 @@
+# Preserve the exact bytes recorded in example provenance, including on Windows.
+FrontEnd/examples/*.csv -text whitespace=cr-at-eol
+Research/MeasuredData/examples/*.csv -text whitespace=cr-at-eol

@@ -1,0 +1,16 @@
+source_record_id,appliance,start_seconds,rms_volts,random_forest,svm,csv
+1756,Compact Fluorescent Lamp,0.05,122.307384536391,normal,normal,examples/plaid_1756_050ms.csv
+1756,Compact Fluorescent Lamp,0.25,122.25805409515743,normal,normal,examples/plaid_1756_250ms.csv
+1756,Compact Fluorescent Lamp,0.45,122.23395726282568,normal,normal,examples/plaid_1756_450ms.csv
+1757,Vacuum,0.05,118.13052680991964,sag,sag,examples/plaid_1757_050ms.csv
+1757,Vacuum,0.25,113.60989485114578,normal,normal,examples/plaid_1757_250ms.csv
+1757,Vacuum,0.45,116.61352528010404,normal,normal,examples/plaid_1757_450ms.csv
+1768,Coffee maker,0.05,121.33627263537657,normal,normal,examples/plaid_1768_050ms.csv
+1768,Coffee maker,0.25,118.48656882565056,normal,normal,examples/plaid_1768_250ms.csv
+1768,Coffee maker,0.45,118.30941232147485,normal,normal,examples/plaid_1768_450ms.csv
+1795,Incandescent Light Bulb,0.05,121.95855470081923,normal,normal,examples/plaid_1795_050ms.csv
+1795,Incandescent Light Bulb,0.25,121.74403704602463,normal,normal,examples/plaid_1795_250ms.csv
+1795,Incandescent Light Bulb,0.45,121.7735454791996,normal,normal,examples/plaid_1795_450ms.csv
+1805,Water kettle,0.05,121.36078452668447,normal,normal,examples/plaid_1805_050ms.csv
+1805,Water kettle,0.25,117.41989460425337,normal,normal,examples/plaid_1805_250ms.csv
+1805,Water kettle,0.45,117.36643549299559,normal,normal,examples/plaid_1805_450ms.csv

@@ -110,6 +110,15 @@ canvas { display: block; width: 100%; height: 100%; }
 .file-input:disabled + .upload-zone { opacity: .6; background: var(--rose-light); }
 .file-input:disabled { cursor: not-allowed; }
 .file-name { font-size: .8125rem; margin: 12px 0 16px; overflow-wrap: anywhere; }
+.recording-origin { padding: 10px 12px; border-left: 3px solid #73504F; border-radius: 4px; background: var(--paper); font-size: .8125rem; line-height: 1.6; }
+.example-guide { margin-bottom: 16px; border-top: 1px solid var(--rose); padding-top: 13px; font-size: .875rem; }
+.example-guide summary { cursor: pointer; font-weight: 600; }
+.example-guide label { display: block; margin-top: 16px; }
+.example-guide p { margin: 12px 0 0; font-size: .8125rem; line-height: 1.6; }
+.example-guide .example-credit { font-size: .75rem; }
+.button-example { width: 100%; margin-top: 12px; background: var(--navy); color: var(--paper); }
+.button-example:hover:not(:disabled) { background: var(--blue-deep); }
+.button-example:disabled { background: var(--rose); color: #66433E; }
 .format-guide { border-top: 1px solid var(--rose); padding-top: 13px; font-size: .875rem; }
 .format-guide summary { font-weight: 600; cursor: pointer; }
 .format-guide code { display: block; margin-top: 12px; background: var(--paper); border-radius: 4px; padding: 8px; font-size: .75rem; overflow-wrap: anywhere; }
